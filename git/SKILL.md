@@ -247,15 +247,23 @@ git remote -v
 
 If any remote hostname is `git.overleaf.com`, treat the repo as Overleaf-bound and apply the rules below. When operating inside a submodule that is Overleaf-hosted, these rules override any conflicting conventions from the parent repo.
 
-### Primary branch is `master`
+### A single branch, named by Overleaf
 
-Overleaf's primary branch is `master`, not `main`. Commit and push to `master` when updating an Overleaf submodule.
+These are limits of Overleaf's git bridge, not project conventions. Overleaf
+allows exactly one branch per project. Older projects call it `master`; newer
+ones call it `main`. Check before pushing rather than assuming:
+
+```bash
+git branch -r
+```
+
+Commit and push to that branch when updating an Overleaf submodule.
 
 ### No additional branches
 
-Overleaf does not accept pushes to branches other than `master`. Feature branches cannot be used against an Overleaf remote. The squash-merge convention above does not apply — commits land on `master` directly.
+Overleaf does not accept pushes to any other branch. Feature branches cannot be used against an Overleaf remote. The squash-merge convention above does not apply — commits land on the project's single branch directly.
 
-Local branches may still be created for work-in-progress staging, but any branch intended to reach Overleaf must be merged back to `master` before pushing.
+Local branches may still be created for work-in-progress staging, but any branch intended to reach Overleaf must be merged back into the project's branch before pushing.
 
 ### No LFS
 
